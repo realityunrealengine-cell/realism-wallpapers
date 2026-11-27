@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' rw:; img-src 'self' rw: data:; media-src 'self' rw:; style-src 'self' 'unsafe-inline'" />
+  <title>Realism Wallpapers Player</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; cursor: none; }
+    canvas, video { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    video { object-fit: cover; }
+  </style>
+</head>
+<body>
+  <script type="module" src="./wallpaper.ts"></script>
+</body>
+</html>

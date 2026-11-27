@@ -1,0 +1,115 @@
+{
+  "name": "realism-wallpapers",
+  "productName": "Realism Wallpapers",
+  "version": "1.0.0",
+  "description": "Realism Wallpapers - static and live wallpapers for the Windows desktop",
+  "author": "Realism Wallpapers",
+  "license": "MIT",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build:native": "powershell -ExecutionPolicy Bypass -File native/build.ps1",
+    "build:main": "node scripts/build-main.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:native && npm run build:main && npm run build:renderer",
+    "assets": "npm run build:main && vite build && electron dist-electron/render-assets.js",
+    "dev": "node scripts/dev.mjs",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dist": "npm run build && electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.realism.wallpapers",
+    "productName": "Realism Wallpapers",
+    "copyright": "Realism Wallpapers",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/generator.html",
+      "!dist/assets/generator-*",
+      "dist-electron/main.js",
+      "dist-electron/preload.js",
+      "dist-electron/player-preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/bin/RealismDesktopHost.exe",
+        "to": "native/RealismDesktopHost.exe"
+      },
+      {
+        "from": "library",
+        "to": "library",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "asar": true,
+    "compression": "normal",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Realism-Wallpapers-Setup.exe",
+      "signAndEditExecutable": true,
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Realism Wallpapers",
+      "uninstallDisplayName": "Realism Wallpapers",
+      "include": "build/installer.nsh",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "artifactName": "Realism-Wallpapers-Setup.exe"
+    },
+    "electronLanguages": [
+      "ru",
+      "en-US"
+    ]
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "lucide-react": "^1.77.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/realityunrealengine-cell/realism-wallpapers.git"
+  }
+}
